@@ -1,9 +1,9 @@
-[TODO](#TODO)
-* [EKR](#Eric-Rescorla)
-* [AR](#Adam-Roach)
-* [BC](#Ben-Campbell)
+[TODO](#todo)
+* [EKR](#eric-rescorla)
+* [AR](#adam-roach)
+* [BC](#ben-campbell)
 
-[DONE](#DONE)
+[DONE](#done)
 
 # TODO
 
