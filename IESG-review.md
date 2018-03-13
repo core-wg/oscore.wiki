@@ -98,6 +98,8 @@ counterparty lies? What is your threat model?
 This is pretty surprising to just drop in here. Multicast has totally different
 security properties from non-multicast.
 
+_Done_
+
 -------------------------------------------------------------------------
 
 >    but is also able to eavesdrop on, or manipulate any part of the
@@ -109,6 +111,8 @@ Nit: you want
 
 I.e., move the second comma
 
+_Done_
+
 -------------------------------------------------------------------------
 
 
@@ -117,6 +121,8 @@ I.e., move the second comma
 >    unreliable transport [RFC7252] and for CoAP over reliable transport
 
 Nit: "OSCORE protects neither .... nor...."
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -127,6 +133,8 @@ Nit: "OSCORE protects neither .... nor...."
 
 Nit: you might just say above or below this list that all the values are immutable,
 
+_Done_
+
 -------------------------------------------------------------------------
 
 
@@ -135,6 +143,8 @@ Nit: you might just say above or below this list that all the values are immutab
 
 Is this a security condition?
 
+_Done_
+
 -------------------------------------------------------------------------
 
 
@@ -142,6 +152,8 @@ Is this a security condition?
 >       included class I option.
 
 Is the delta here the previously included Class I option or the previously included instance of the same option, as it appears to say in S 3.1.
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -177,6 +189,8 @@ If you take my suggestion about removing senderID from the nonce you will be abl
 
 Nit: this is ungrammatical
 
+_Done_
+
 -------------------------------------------------------------------------
 
 
@@ -209,6 +223,8 @@ The PKCS#7 padding scheme at minimum has potential timing channels
 >    The client verifies that the response is bound to the request.
 
 How does the client verify this
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -255,6 +271,8 @@ Specific comments follow.
 Presumably, this means "CoAP-to-HTTP proxies"? Otherwise, the assertion is
 wrong: HTTP proxies do not terminate TLS connections.
 
+_Done_
+
 ---------------------------------------------------------------------------
 §1:
 
@@ -263,6 +281,8 @@ wrong: HTTP proxies do not terminate TLS connections.
 >  implement one of the proxy parts
 
 Replace "MAY only implement" with "MAY implement only" (in three places)
+
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -276,6 +296,8 @@ Replace "MAY only implement" with "MAY implement only" (in three places)
 
 This is almost, but not quite, the RFC 8174 boilerplate. Please fix it to match
 RFC 8174.
+
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -293,6 +315,8 @@ RFC 8174.
 
 I get the impression that this is supposed to be extending a table that already
 exists somewhere. This document should say which table.
+
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -316,6 +340,8 @@ exists somewhere. This document should say which table.
 The figure adds nothing to the prose; and is, in fact, harder to understand than
 the prose. I would recommend removing it.
 
+_Done_
+
 ---------------------------------------------------------------------------
 
 §4.3:
@@ -325,6 +351,7 @@ the prose. I would recommend removing it.
 Presumably this should say "The other currently defined CoAP Header fields...",
 right?
 
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -337,6 +364,8 @@ Traditionally, data that is encrypted is called "cipher text." I gather from
 context that this should probably say "...the data that is to be encrypted...",
 right?
 
+_Done_
+
 ---------------------------------------------------------------------------
 
 §5.2:
@@ -346,6 +375,7 @@ right?
 
 This final fragment can be turned into a sentence by removing the parentheses.
 
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -369,6 +399,8 @@ The base of the numbers above isn't indicated, and the reasonable reader may
 take it to be 10. Please either change the above line to "...kid = 0x25...",
 or change the hex encodings in the examples to h'19'.
 
+_Done_
+
 ---------------------------------------------------------------------------
 
 §7.3:
@@ -379,6 +411,8 @@ The meaning of "weak absolute freshness" doesn't appear to be given anywhere,
 and is not evident by combining the normal meanings of those three words. Please
 describe the property of "weak absolute freshness" in more detail (or, if this
 is a term of art defined elsewhere, a citation would be sufficient).
+
+_Done_
 
 --------------------------------------------------------------------------
 
@@ -396,6 +430,8 @@ of "" (that is, the two-byte sequence 0x22 0x22)?
 >[HTTP request -- Before client object security processing]
 
 This line should be indented to match the rest of the example.
+
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -417,6 +453,7 @@ syntax in the first block, or show a matching syntax in the examples.
 
 This comment applies to §10.4 also.
 
+_Done_
 
 ---------------------------------------------------------------------------
 
@@ -460,23 +497,47 @@ information for implementors to be able to make an educated weighing of
 implications. I'm also open to other proposals that remedy this use of 2119
 language.
 
-
+_Done_
 
 
 # Ben Campbell
+
 Comment (2018-03-07)
 I’m balloting “yes”, but I have a few very minor comments:
+
+---------------------------------------------------------------------------
 
 Substantive Comments:
 
 §4.2.2, last paragraph: Why not specify that directly, rather than put a normative requirements on new specifications?
+
+_Done_
+
+---------------------------------------------------------------------------
 
 Editorial and Nits:
 
 §4.2.3.1, 2nd to last paragraph:
 Last sentence is hard to parse.
 
+_Done_
+
+---------------------------------------------------------------------------
+
 §5, third paragraph:
 I don’t think that spec claims “plaintext” means “data that is encrypted and integrity protected”. I think it means “ the clear text input that will be encrypted and integrity protected” (This could probably be fixed by changing “data that is” to “data to be”.)
 
+_Done_
+
+---------------------------------------------------------------------------
+
 §8.1, last paragraph: The SHALL seems more like a statement of fact than a requirement.
+
+---------------------------------------------------------------------------
+
+# Mirja Kühlewind
+
+This sentence in the intro sounds rather speculative to me:
+"An extension of OSCORE may also be used to protect group
+   communication for CoAP [I-D.tiloca-core-multicast-oscoap]. "
+Maybe just remove it?
