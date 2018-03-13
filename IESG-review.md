@@ -1,9 +1,12 @@
 [TODO](#todo)
 * [EKR](#eric-rescorla)
 * [AR](#adam-roach)
-* [BC](#ben-campbell)
 
 [DONE](#done)
+* [EKR](#eric-rescorla-1)
+* [AR](#adam-roach-1)
+* [BC](#ben-campbell)
+* [MK](#mirja-kuhlewind)
 
 # TODO
 
@@ -192,17 +195,6 @@ hardly warrant the addition of this mechanism. These do not appear to be
 degenerate cases, so I can't imagine that compression performance under
 real-world conditions would be much better.  Was there an explicit discussion
 in the working group regarding this complexity/wire-size trade-off?
-
-## Ben Campbell
-
-Comment (2018-03-07)
-I’m balloting “yes”, but I have a few very minor comments:
-
----------------------------------------------------------------------------
-
-§8.1, last paragraph: The SHALL seems more like a statement of fact than a requirement.
-
----------------------------------------------------------------------------
 
 # Done
 
@@ -525,6 +517,10 @@ _Done_
 
 ## Ben Campbell
 
+Comment (2018-03-07)
+I’m balloting “yes”, but I have a few very minor comments:
+
+---------------------------------------------------------------------------
 Substantive Comments:
 
 §4.2.2, last paragraph: Why not specify that directly, rather than put a normative requirements on new specifications?
@@ -546,6 +542,13 @@ _Done_
 I don’t think that spec claims “plaintext” means “data that is encrypted and integrity protected”. I think it means “ the clear text input that will be encrypted and integrity protected” (This could probably be fixed by changing “data that is” to “data to be”.)
 
 _Done_
+
+---------------------------------------------------------------------------
+
+§8.1, last paragraph: The SHALL seems more like a statement of fact than a requirement.
+
+_Done_
+
 
 ## Mirja Kühlewind
 
