@@ -1,4 +1,10 @@
-# Eric Rescorla
+[TODO](https://github.com/core-wg/oscoap/wiki/IESG-review#TODO)
+
+[DONE](https://github.com/core-wg/oscoap/wiki/IESG-review#DONE)
+
+# TODO
+
+## Eric Rescorla
 
 https://mozphab-ietf.devsvcdev.mozaws.net/D3075
 
@@ -89,6 +95,126 @@ counterparty lies? What is your threat model?
 
 -------------------------------------------------------------------------
 
+>          compressed COSE object.  The values n = 6 and n = 7 are
+>          reserved.
+
+How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
+
+-------------------------------------------------------------------------
+
+
+>    response.  The server therefore needs to store the kid and Partial IV
+>    of the request until all responses have been sent.
+
+It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
+
+-------------------------------------------------------------------------
+
+
+>    The maximum Sender Sequence Number is algorithm dependent (see
+>    Section 11), and no greater than 2^40 - 1.  If the Sender Sequence
+>    Number exceeds the maximum, the endpoint MUST NOT process any more
+
+If you take my suggestion about removing senderID from the nonce you will be able to relax this.
+
+-------------------------------------------------------------------------
+
+
+>        included in the message.  If the AEAD nonce from the request was
+>        used, the Partial IV MUST NOT be included in the message.
+
+IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
+
+-------------------------------------------------------------------------
+
+
+>    Security level here means that an attacker can recover one of the m
+>    keys with complexity 2^(k + n) / m.  Protection against such attacks
+>    can be provided by increasing the size of the keys or the entropy of
+
+This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
+
+-------------------------------------------------------------------------
+
+
+>    style of padding means that all values need to be padded.  Similar
+>    arguments apply to other message fields such as resource names.
+
+The PKCS#7 padding scheme at minimum has potential timing channels
+
+
+-------------------------------------------------------------------------
+
+>        Partial IV (in network byte order) with zeroes to exactly nonce
+>        length - 6 bytes,
+       
+IMPORTANT: I don't understand the reason for this construction. You
+already require that the key be derived via HKDF from the |master key|
+and |sender ID| therefore, it is not necessarily to separately encode
+the sender ID in the nonce. This would ordinarily not be a large
+issue, but as it requires very extreme restrictions on the sender ID
+(and essentially precludes random sender IDs) I believe it is worth
+considering changing, but it's ultimately a WG decision, hence not
+in my discuss.
+
+-------------------------------------------------------------------------
+
+## Adam Roach
+
+I support EKR's DISCUSS.
+
+Martin Thompson raises a number of fairly important points in his review (see
+). I
+recognize that many of these are fundamental to the design in the document. It
+is still worthwhile thinking through them and trying to suss out whether a
+redesign by the working group is warranted.
+
+I do want to put a little more meat on Martin's assertion "This doesn't appear
+to have any supporting security analysis," as this was something I was going
+to highlight myself (and this is related to EKR's DISCUSS as well). Given that
+this document seems to be putting together security primitives in a de novo
+fashion, I would expect to see something equivalent to draft-ietf-tls-tls13's
+Appendix E.
+
+Specific comments follow.
+
+---------------------------------------------------------------------------
+
+§10.3:
+
+>  o  "" (empty string) if the CoAP Object-Security option is empty, or
+
+Which is it? Is this an empty string on the wire, or is it a string consisting
+of "" (that is, the two-byte sequence 0x22 0x22)?
+
+---------------------------------------------------------------------------
+
+§6 and its subsections:
+
+The use of a bespoke profile of COSE adds implementation complexity to
+ostenstibly resource-limited device for what appears to be very little gain. In
+the examples given, savings of 4 to 7 bytes are demonstrated, which seems to
+hardly warrant the addition of this mechanism. These do not appear to be
+degenerate cases, so I can't imagine that compression performance under
+real-world conditions would be much better.  Was there an explicit discussion
+in the working group regarding this complexity/wire-size trade-off?
+
+## Ben Campbell
+
+Comment (2018-03-07)
+I’m balloting “yes”, but I have a few very minor comments:
+
+---------------------------------------------------------------------------
+
+§8.1, last paragraph: The SHALL seems more like a statement of fact than a requirement.
+
+---------------------------------------------------------------------------
+
+# Done
+
+## Eric Rescorla
+
+
 >    An extension of OSCORE may also be used to protect group
 >    communication for CoAP [I-D.tiloca-core-multicast-oscoap].  The use
 >    of OSCORE does not affect the URI scheme and OSCORE can therefore be
@@ -157,64 +283,12 @@ _Done_
 
 -------------------------------------------------------------------------
 
-
->          compressed COSE object.  The values n = 6 and n = 7 are
->          reserved.
-
-How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
-
--------------------------------------------------------------------------
-
-
->    response.  The server therefore needs to store the kid and Partial IV
->    of the request until all responses have been sent.
-
-It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
-
--------------------------------------------------------------------------
-
-
->    The maximum Sender Sequence Number is algorithm dependent (see
->    Section 11), and no greater than 2^40 - 1.  If the Sender Sequence
->    Number exceeds the maximum, the endpoint MUST NOT process any more
-
-If you take my suggestion about removing senderID from the nonce you will be able to relax this.
-
--------------------------------------------------------------------------
-
-
-
 >    After boot, an endpoint MAY reject to use existing security contexts
 >    from before it booted and MAY establish a new security context with
 
 Nit: this is ungrammatical
 
 _Done_
-
--------------------------------------------------------------------------
-
-
->        included in the message.  If the AEAD nonce from the request was
->        used, the Partial IV MUST NOT be included in the message.
-
-IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
-
--------------------------------------------------------------------------
-
-
->    Security level here means that an attacker can recover one of the m
->    keys with complexity 2^(k + n) / m.  Protection against such attacks
->    can be provided by increasing the size of the keys or the entropy of
-
-This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
-
--------------------------------------------------------------------------
-
-
->    style of padding means that all values need to be padded.  Similar
->    arguments apply to other message fields such as resource names.
-
-The PKCS#7 padding scheme at minimum has potential timing channels
 
 -------------------------------------------------------------------------
 
@@ -226,42 +300,8 @@ How does the client verify this
 
 _Done_
 
--------------------------------------------------------------------------
 
->        Partial IV (in network byte order) with zeroes to exactly nonce
->        length - 6 bytes,
-       
-IMPORTANT: I don't understand the reason for this construction. You
-already require that the key be derived via HKDF from the |master key|
-and |sender ID| therefore, it is not necessarily to separately encode
-the sender ID in the nonce. This would ordinarily not be a large
-issue, but as it requires very extreme restrictions on the sender ID
-(and essentially precludes random sender IDs) I believe it is worth
-considering changing, but it's ultimately a WG decision, hence not
-in my discuss.
-
--------------------------------------------------------------------------
-
-# Adam Roach
-
-I support EKR's DISCUSS.
-
-Martin Thompson raises a number of fairly important points in his review (see
-). I
-recognize that many of these are fundamental to the design in the document. It
-is still worthwhile thinking through them and trying to suss out whether a
-redesign by the working group is warranted.
-
-I do want to put a little more meat on Martin's assertion "This doesn't appear
-to have any supporting security analysis," as this was something I was going
-to highlight myself (and this is related to EKR's DISCUSS as well). Given that
-this document seems to be putting together security primitives in a de novo
-fashion, I would expect to see something equivalent to draft-ietf-tls-tls13's
-Appendix E.
-
-Specific comments follow.
-
----------------------------------------------------------------------------
+## Adam Roach
 
 §1:
 
@@ -379,18 +419,6 @@ _Done_
 
 ---------------------------------------------------------------------------
 
-§6 and its subsections:
-
-The use of a bespoke profile of COSE adds implementation complexity to
-ostenstibly resource-limited device for what appears to be very little gain. In
-the examples given, savings of 4 to 7 bytes are demonstrated, which seems to
-hardly warrant the addition of this mechanism. These do not appear to be
-degenerate cases, so I can't imagine that compression performance under
-real-world conditions would be much better.  Was there an explicit discussion
-in the working group regarding this complexity/wire-size trade-off?
-
----------------------------------------------------------------------------
-
 §6.3.1:
 
 >  1.  Request with kid = 25 and Partial IV = 5
@@ -416,14 +444,6 @@ _Done_
 
 --------------------------------------------------------------------------
 
-§10.3:
-
->  o  "" (empty string) if the CoAP Object-Security option is empty, or
-
-Which is it? Is this an empty string on the wire, or is it a string consisting
-of "" (that is, the two-byte sequence 0x22 0x22)?
-
----------------------------------------------------------------------------
 
 §10.3:
 
@@ -499,13 +519,7 @@ language.
 
 _Done_
 
-
-# Ben Campbell
-
-Comment (2018-03-07)
-I’m balloting “yes”, but I have a few very minor comments:
-
----------------------------------------------------------------------------
+## Ben Campbell
 
 Substantive Comments:
 
@@ -529,15 +543,11 @@ I don’t think that spec claims “plaintext” means “data that is encrypted
 
 _Done_
 
----------------------------------------------------------------------------
-
-§8.1, last paragraph: The SHALL seems more like a statement of fact than a requirement.
-
----------------------------------------------------------------------------
-
-# Mirja Kühlewind
+## Mirja Kühlewind
 
 This sentence in the intro sounds rather speculative to me:
 "An extension of OSCORE may also be used to protect group
    communication for CoAP [I-D.tiloca-core-multicast-oscoap]. "
 Maybe just remove it?
+
+_Done_
