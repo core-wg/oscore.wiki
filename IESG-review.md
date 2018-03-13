@@ -183,15 +183,6 @@ Specific comments follow.
 
 ---------------------------------------------------------------------------
 
-§10.3:
-
->  o  "" (empty string) if the CoAP Object-Security option is empty, or
-
-Which is it? Is this an empty string on the wire, or is it a string consisting
-of "" (that is, the two-byte sequence 0x22 0x22)?
-
----------------------------------------------------------------------------
-
 §6 and its subsections:
 
 The use of a bespoke profile of COSE adds implementation complexity to
@@ -447,6 +438,16 @@ _Done_
 
 --------------------------------------------------------------------------
 
+§10.3:
+
+>  o  "" (empty string) if the CoAP Object-Security option is empty, or
+
+Which is it? Is this an empty string on the wire, or is it a string consisting
+of "" (that is, the two-byte sequence 0x22 0x22)?
+
+_Done_
+
+---------------------------------------------------------------------------
 
 §10.3:
 
