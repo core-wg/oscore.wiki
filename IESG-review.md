@@ -1,10 +1,13 @@
-[TODO](https://github.com/core-wg/oscoap/wiki/IESG-review#TODO)
+[TODO](#TODO)
+* [EKR](#Eric-Rescorla)
+* [AR](#Adam-Roach)
+* [BC](#Ben-Campbell)
 
-[DONE](https://github.com/core-wg/oscoap/wiki/IESG-review#DONE)
+[DONE](#DONE)
 
-# TODO
+#TODO
 
-## Eric Rescorla
+##Eric Rescorla
 
 https://mozphab-ietf.devsvcdev.mozaws.net/D3075
 
