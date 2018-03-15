@@ -44,11 +44,15 @@ One potential reason for a new design is the involvement of intermediaries in th
 This turns COAP from something that sort-of translates into HTTP to something that abuses it by treating it as a simple tunnel.  I guess that it turns COAP into something that abuses COAP as well if it comes to that. I would encourage folks to read http://httpwg.org/http-extensions/draft-ietf-httpbis-bcp56bis.html#getting-value-from-http
 for context.  Why is a simpler substrate not possible?
 
+***
+
 The introductory parts of Section 10.2 are very hard to read.  For instance, I can't parse this:
 
 >   All field semantics is given within the CoAP-Object-Security header field.
 
 That applies to the bulk of the introductory material.  The actual process is quite clear, thanks.
+
+***
 
 This is not true:
 
@@ -57,16 +61,29 @@ This is not true:
 
 The point here is that the message that is sent is integrity protected, so the intermediary can't modify the message without detection.
 
+***
+
 What if the request is redirected by a server that doesn't understand OSCORE?
+
+***
 
 Requiring the use of the empty string as the value of an HTTP header field is a good way to lose header fields.  Many intermediaries - and stacks in general - silently discard such a header field.  If the intent is to literally include two double quotes, say that very clearly; the presentation makes it hard to know exactly what bits are expected.  The examples don't help by adding " (empty string)", which might be interpreted as being part of the value.
 
+_DONE in [1839f58](https://github.com/core-wg/oscoap/commit/1839f58f2ad0d1364ff9a8dadfc26209d5e7fe66)_
+
+***
+
 The new header field needs [A]BNF.
+
+_DONE in [1648dd8](https://github.com/core-wg/oscoap/commit/1648dd806d058deced626b3fa896fbf92bdca5a3)_
+
+***
 
 A new media type is defined, but I don't see any mention of a codepoint for use with COAP and none of the examples show that media type in use.
 
 Is the expectation that a COAP-HTTP gateway understands the significance of the new header field and insert the media type when translating?  That seems like a stretch.
 
+***
 
 ## Linking
 
