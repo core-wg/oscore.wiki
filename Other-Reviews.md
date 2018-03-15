@@ -101,6 +101,10 @@ I also don't see the path from here to using EDHOC/other for a resource thus mar
 
 The examples in Section 6.3 are incomprehensible to me.  What is the message you are sending?  Is it already protected?
 
+_DONE in [c562934](https://github.com/core-wg/oscoap/commit/c5629345c40505d48d713cc0dbbd5e72974c3da9)_
+
+***
+
 Similarly, I can't see how you can fit the request you claim to be making into the examples in Section 10.3.  You don't describe the AEAD that is in use, or what keys.
 
 The appendices are much better.
