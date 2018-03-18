@@ -55,6 +55,7 @@ IMPORTANT: I don't understand how this paragraph and the previous
 paragraph interact. You say that the maximum length is 7 octets in the
 previous paragraph, which I don't think qualifies as "long".
 
+FIX: Remove random IDs.
 -------------------------------------------------------------------------
 
                      |   1 | If-Match        | x |   |
