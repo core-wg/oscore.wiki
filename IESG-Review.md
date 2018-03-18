@@ -78,6 +78,8 @@ IMPORTANT: This seems problematic because the proxy cannot verify class I fields
 
 FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
 
+_Done_
+
 -------------------------------------------------------------------------
 
 >    layer only, and not the Messaging Layer (Section 2 of [RFC7252]), so
@@ -101,7 +103,7 @@ client is supposed to recover the request_piv and the text is pretty
 unclear here? Is the external_aad carried somewhere in the message? Am
 I supposed to reconstruct it from the message id?
 
-FIX: Respond to comment: request_piv is included in the aad and stored by client 
+FIX:  request_piv is included in the aad and stored by client 
 
 -------------------------------------------------------------------------
 
@@ -171,6 +173,7 @@ The PKCS#7 padding scheme at minimum has potential timing channels
 
 FIX: Remove padding discussion. Reference traffic analysis in new appendix.
 
+_Done_
 -------------------------------------------------------------------------
 
 >        Partial IV (in network byte order) with zeroes to exactly nonce
