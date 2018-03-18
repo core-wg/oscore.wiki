@@ -64,6 +64,8 @@ FIX: Remove random IDs.
 
 IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
 
+FIX: Describe consequence in "Unprotected Header Section"
+
 -------------------------------------------------------------------------
 
 >    Outer option message fields (Class U or I) are used to support proxy
@@ -81,6 +83,8 @@ FIX: change "support" to "enable" and explain in response to this comment that c
 IMPORTANT: This seems extremely hard to reason about. What are the
 implications of the proxy being able to change these?
 
+FIX: Describe consequence in "Unprotected Header Section"
+
 -------------------------------------------------------------------------
 
 >    o  request_piv: contains the value of the 'Partial IV' in the COSE
@@ -94,6 +98,8 @@ client is supposed to recover the request_piv and the text is pretty
 unclear here? Is the external_aad carried somewhere in the message? Am
 I supposed to reconstruct it from the message id?
 
+FIX: Respond to comment: request_piv is included in the aad and stored by client 
+
 -------------------------------------------------------------------------
 
 >    For responses, the message binding guarantees that a response is not
@@ -102,12 +108,16 @@ I supposed to reconstruct it from the message id?
 IMPORTANT: I am not sure that this is true. What happens of the
 counterparty lies? What is your threat model?
 
+FIX: Respond to comment: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+
 -------------------------------------------------------------------------
 
 >          compressed COSE object.  The values n = 6 and n = 7 are
 >          reserved.
 
 How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
+
+FIX: Respond that the Partial IV is omitted from the response.
 
 -------------------------------------------------------------------------
 
@@ -117,6 +127,7 @@ How can Partial IV not be present? it's the sequence number. Is the answer that 
 
 It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
 
+FIX: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
 -------------------------------------------------------------------------
 
 
@@ -126,13 +137,16 @@ It was my understanding that the kid was needed to look up the key. Why are kid 
 
 If you take my suggestion about removing senderID from the nonce you will be able to relax this.
 
--------------------------------------------------------------------------
+FIX: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
+ -------------------------------------------------------------------------
 
 
 >        included in the message.  If the AEAD nonce from the request was
 >        used, the Partial IV MUST NOT be included in the message.
 
 IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
+
+FIX: See Appendix on security properties.
 
 -------------------------------------------------------------------------
 
@@ -143,6 +157,7 @@ IMPORTANT: You are now violating the invariant of using the same nonce twice. Th
 
 This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
 
+FIX: add reference to paper.
 -------------------------------------------------------------------------
 
 
@@ -151,6 +166,7 @@ This paragraph is extremely hard to follow but I am not persuaded that it is cor
 
 The PKCS#7 padding scheme at minimum has potential timing channels
 
+FIX: Remove padding discussion. Reference traffic analysis in new appendix.
 
 -------------------------------------------------------------------------
 
@@ -165,6 +181,8 @@ issue, but as it requires very extreme restrictions on the sender ID
 (and essentially precludes random sender IDs) I believe it is worth
 considering changing, but it's ultimately a WG decision, hence not
 in my discuss.
+
+FIX: Random identifiers is a remnant from a previous version, there seems to be no interest in the WG for random IDs.
 
 -------------------------------------------------------------------------
 
@@ -184,6 +202,8 @@ to highlight myself (and this is related to EKR's DISCUSS as well). Given that
 this document seems to be putting together security primitives in a de novo
 fashion, I would expect to see something equivalent to draft-ietf-tls-tls13's
 Appendix E.
+
+FIX: New appendix on security properties
 
 Specific comments follow.
 
