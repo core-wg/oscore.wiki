@@ -70,6 +70,8 @@ IMPORTANT: Why do you think that it's not important to have integrity protection
 
 IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
 
+FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+
 -------------------------------------------------------------------------
 
 >    layer only, and not the Messaging Layer (Section 2 of [RFC7252]), so
