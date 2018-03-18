@@ -1,6 +1,7 @@
 [TODO](#todo)
 * [EKR](#eric-rescorla)
 * [AR](#adam-roach)
+* [KM](#kathleen-moriarty)
 
 [DONE](#done)
 * [EKR](#eric-rescorla-1)
@@ -48,19 +49,6 @@ step with HTTP practice.
 
 -------------------------------------------------------------------------
 
->    IDs MUST be long uniformly random distributed byte strings such that
->    the probability of collisions is negligible.
-
-IMPORTANT: I don't understand how this paragraph and the previous
-paragraph interact. You say that the maximum length is 7 octets in the
-previous paragraph, which I don't think qualifies as "long".
-
-FIX: Remove random IDs.
-
-_Done_
-
--------------------------------------------------------------------------
-
                      |   1 | If-Match        | x |   |
                      |   3 | Uri-Host        |   | x |
                      |   4 | ETag            | x |   |
@@ -68,17 +56,6 @@ _Done_
 IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
 
 FIX: Describe consequence in "Unprotected Header Section"
-
--------------------------------------------------------------------------
-
->    Outer option message fields (Class U or I) are used to support proxy
->    operations.
-
-IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
-
-FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
-
-_Done_
 
 -------------------------------------------------------------------------
 
@@ -133,6 +110,7 @@ FIX: Respond that the Partial IV is omitted from the response.
 It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
 
 FIX: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
+
 -------------------------------------------------------------------------
 
 
@@ -143,7 +121,8 @@ FIX: As is stated in the preceding sentence: "OSCORE binds responses to the requ
 If you take my suggestion about removing senderID from the nonce you will be able to relax this.
 
 FIX: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
- -------------------------------------------------------------------------
+
+-------------------------------------------------------------------------
 
 
 >        included in the message.  If the AEAD nonce from the request was
@@ -163,17 +142,7 @@ FIX: See Appendix on security properties.
 This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
 
 FIX: add reference to paper.
--------------------------------------------------------------------------
 
-
->    style of padding means that all values need to be padded.  Similar
->    arguments apply to other message fields such as resource names.
-
-The PKCS#7 padding scheme at minimum has potential timing channels
-
-FIX: Remove padding discussion. Reference traffic analysis in new appendix.
-
-_Done_
 -------------------------------------------------------------------------
 
 >        Partial IV (in network byte order) with zeroes to exactly nonce
@@ -224,6 +193,13 @@ hardly warrant the addition of this mechanism. These do not appear to be
 degenerate cases, so I can't imagine that compression performance under
 real-world conditions would be much better.  Was there an explicit discussion
 in the working group regarding this complexity/wire-size trade-off?
+
+## Kathleen Moriarty
+
+I strongly support an object level security solution to provide end-to-end security when traffic traverses proxies or is relayed in the case of many IoT scenarios.  There are billions of devices in the IoT space with different constraints and operating requirements.  As such, I support and appreciate your work on this draft.  I had already known that this work was decoupled from EDHOC and appreciate that it can now be used either with TLS, EDHOC, or some other transport security protocol to offer object level security and protection in transit for data.
+
+Thanks for addressing the OpsDir review a couple of weeks ago that pointed out where the work for provisioning the master secret, use of pre-shared keys in some scenarios, the use of profiles for algorithm agility, and the candidate key exchange protocols are done and other questions on security considerations and MTI.  Since EKR's review pointed some of these same things out, having the pointers more clearly stated in the draft would be beneficial to the reader and implementer.  Perhaps a longer discussion is needed in the draft. Where there are still multiple candidate drafts, you may not want to name one yet, but rather point to existing work.  Thanks again!
+
 
 # Done
 
@@ -314,6 +290,46 @@ _Done_
 How does the client verify this
 
 _Done_
+
+---------------------------------------------------------------------------
+
+
+>    style of padding means that all values need to be padded.  Similar
+>    arguments apply to other message fields such as resource names.
+
+The PKCS#7 padding scheme at minimum has potential timing channels
+
+FIX: Remove padding discussion. Reference traffic analysis in new appendix.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    Outer option message fields (Class U or I) are used to support proxy
+>    operations.
+
+IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
+
+FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    IDs MUST be long uniformly random distributed byte strings such that
+>    the probability of collisions is negligible.
+
+IMPORTANT: I don't understand how this paragraph and the previous
+paragraph interact. You say that the maximum length is 7 octets in the
+previous paragraph, which I don't think qualifies as "long".
+
+FIX: Remove random IDs.
+
+_Done_
+
+-------------------------------------------------------------------------
 
 
 ## Adam Roach
