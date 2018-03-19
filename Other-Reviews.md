@@ -4,11 +4,21 @@ I have a number of concerns.  Primarily:
 
 * This is only a partial solution.
 
+ANSWER: No, it offers a complete solution for cases not requiring forward secrecy
+
 * This is yet another solution for an existing problem with existing solutions.
+
+ANSWER: No, the setting of proxies trusted with certain operations but not full access to plaintext does not have a solution
 
 * This doesn't appear to have any supporting security analysis.
 
+ANSWER: Security properties now presented in appendix
+
 * This is another protocol that abuses of HTTP by tunneling over it.
+
+ANSWER: Correct
+
+
 
 I also have a bunch of minor concerns and questions.
 
@@ -44,11 +54,21 @@ One potential reason for a new design is the involvement of intermediaries in th
 This turns COAP from something that sort-of translates into HTTP to something that abuses it by treating it as a simple tunnel.  I guess that it turns COAP into something that abuses COAP as well if it comes to that. I would encourage folks to read http://httpwg.org/http-extensions/draft-ietf-httpbis-bcp56bis.html#getting-value-from-http
 for context.  Why is a simpler substrate not possible?
 
+QUESTION: What would the simpler substrate be?
+
 ***
 
-The introductory parts of Section 10.2 are very hard to read.  For instance, I can't parse this:
+The introductory parts of Section 10.2 are very hard to read. 
+
+ANSWER: Text has now been improved, still hard to read?
+
+***
+
+ For instance, I can't parse this:
 
 >   All field semantics is given within the CoAP-Object-Security header field.
+
+ANSWER: This sentence is removed
 
 That applies to the bulk of the introductory material.  The actual process is quite clear, thanks.
 
@@ -61,11 +81,16 @@ This is not true:
 
 The point here is that the message that is sent is integrity protected, so the intermediary can't modify the message without detection.
 
+ANSWER: This sentence is changed
+
 ***
 
 What if the request is redirected by a server that doesn't understand OSCORE?
 
+QUESTION: Isn't it enough that ther server to which it is redirected understands OSCORE?
+
 ***
+
 
 Requiring the use of the empty string as the value of an HTTP header field is a good way to lose header fields.  Many intermediaries - and stacks in general - silently discard such a header field.  If the intent is to literally include two double quotes, say that very clearly; the presentation makes it hard to know exactly what bits are expected.  The examples don't help by adding " (empty string)", which might be interpreted as being part of the value.
 
@@ -77,11 +102,21 @@ The new header field needs [A]BNF.
 
 _DONE in [1648dd8](https://github.com/core-wg/oscoap/commit/1648dd806d058deced626b3fa896fbf92bdca5a3)_
 
+_Updated in -11_
+
 ***
 
 A new media type is defined, but I don't see any mention of a codepoint for use with COAP and none of the examples show that media type in use.
 
-Is the expectation that a COAP-HTTP gateway understands the significance of the new header field and insert the media type when translating?  That seems like a stretch.
+ANSWER: Placeholder is in IANA section of -11
+
+Is the expectation that a COAP-HTTP gateway understands the significance of the new header field and insert the media type when translating? 
+
+ANSWER: Yes
+
+ That seems like a stretch.
+
+ANSWER: The gateway anyway needs to understand OSCORE to map the Object-Security header field.
 
 ***
 
@@ -94,8 +129,11 @@ RFC 8288 doesn't define a registry for target attributes.  That seems like a maj
 If the user of a link is expected to acquire a security context from somewhere without the link relation providing any help, I question the value of this annotation.  If the intent is to mark resources off-limits for clients that don't have keys, then that's one thing, but the document doesn't establish what the expectations are regarding OSCORE requirements on a resource.  Is it is supported *in addition
 to* unprotected access or does "osc" mean that OSCORE is necessary for accessing that resource.  The draft says the link "is to be accessed using OSCORE", which hints that it is the latter, but it needs to be very crisp.
 
+ANSWER: This section is mirroring the "obs" attribute of RFC7641.
+
 I also don't see the path from here to using EDHOC/other for a resource thus marked, if that is indeed an expected part of the bigger picture.  I have questions of scope of applicability of EDHOC and the ACE profile that would result from that sort of key agreement, but that can wait.
 
+ANSWER: Yes, this is not in scope of OSCORE
 
 ## Examples
 
