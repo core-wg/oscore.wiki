@@ -36,6 +36,8 @@ of modifications by the proxy to every unprotected field in
 the pure CoAP context as well as the HTTP context (if you want
 to retain that binding).
 
+_Done_
+
 -------------------------------------------------------------------------
 
 >    are given in Appendix A.  OSCORE does not depend on underlying
@@ -47,6 +49,10 @@ than COAP, in particular HTTP. Has this been reviewed by the HTTP
 working group? Martin Thomson's review suggests that this is out of
 step with HTTP practice.
 
+Answer: HTTP review in progress, addressing Martin's comments.
+
+_Done_
+
 -------------------------------------------------------------------------
 
                      |   1 | If-Match        | x |   |
@@ -57,6 +63,8 @@ IMPORTANT: Why do you think that it's not important to have integrity protection
 
 FIX: Describe consequence in "Unprotected Header Section"
 
+_Done_
+
 -------------------------------------------------------------------------
 
 >    layer only, and not the Messaging Layer (Section 2 of [RFC7252]), so
@@ -66,6 +74,8 @@ IMPORTANT: This seems extremely hard to reason about. What are the
 implications of the proxy being able to change these?
 
 FIX: Describe consequence in "Unprotected Header Section"
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -80,7 +90,9 @@ client is supposed to recover the request_piv and the text is pretty
 unclear here? Is the external_aad carried somewhere in the message? Am
 I supposed to reconstruct it from the message id?
 
-FIX:  request_piv is included in the aad and stored by client 
+ANSWER:  request_piv is included in the aad and stored by client 
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -90,7 +102,9 @@ FIX:  request_piv is included in the aad and stored by client
 IMPORTANT: I am not sure that this is true. What happens of the
 counterparty lies? What is your threat model?
 
-FIX: Respond to comment: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+ANSWER: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -99,7 +113,9 @@ FIX: Respond to comment: reference security properties section. The client can v
 
 How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
 
-FIX: Respond that the Partial IV is omitted from the response.
+ANSWER: Partial IV is omitted from the response.
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -109,7 +125,9 @@ FIX: Respond that the Partial IV is omitted from the response.
 
 It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
 
-FIX: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
+ANSWER: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -120,7 +138,9 @@ FIX: As is stated in the preceding sentence: "OSCORE binds responses to the requ
 
 If you take my suggestion about removing senderID from the nonce you will be able to relax this.
 
-FIX: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
+ANSWER: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -130,7 +150,9 @@ FIX: Yes, that is an alternative, but we neither need more messages nor (as it s
 
 IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
 
-FIX: See Appendix on security properties.
+ANSWER: See Appendix on security properties.
+
+_Done_
 
 -------------------------------------------------------------------------
 
@@ -159,6 +181,8 @@ in my discuss.
 
 FIX: Random identifiers is a remnant from a previous version, there seems to be no interest in the WG for random IDs.
 
+_Done_
+
 -------------------------------------------------------------------------
 
 ## Adam Roach
@@ -180,6 +204,8 @@ Appendix E.
 
 FIX: New appendix on security properties
 
+_Done_
+
 Specific comments follow.
 
 ---------------------------------------------------------------------------
@@ -193,6 +219,10 @@ hardly warrant the addition of this mechanism. These do not appear to be
 degenerate cases, so I can't imagine that compression performance under
 real-world conditions would be much better.  Was there an explicit discussion
 in the working group regarding this complexity/wire-size trade-off?
+
+ANSWER: Yes
+
+_Done_
 
 ## Kathleen Moriarty
 
