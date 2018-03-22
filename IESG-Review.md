@@ -26,86 +26,6 @@ HTTP mapping and link section which seems extremely sketchy and has
 essentially no security analysis, and yet potentially have a lot
 of landmines.
 
-At minimum, this document needs to walk through the implications
-of modifications by the proxy to every unprotected field in
-the pure CoAP context as well as the HTTP context (if you want
-to retain that binding).
-
-At minimum, this document needs to walk through the implications
-of modifications by the proxy to every unprotected field in
-the pure CoAP context as well as the HTTP context (if you want
-to retain that binding).
-
-_Done_
-
--------------------------------------------------------------------------
-
->    are given in Appendix A.  OSCORE does not depend on underlying
->    layers, and can be used anywhere where CoAP or HTTP can be used,
->    including non-IP transports (e.g., [I-D.bormann-6lo-coap-802-15-ie]).
-   
-IMPORTANT: This document claims to be applicable to protocols other
-than COAP, in particular HTTP. Has this been reviewed by the HTTP
-working group? Martin Thomson's review suggests that this is out of
-step with HTTP practice.
-
-Answer: HTTP review in progress, addressing Martin's comments.
-
-_Done_
-
--------------------------------------------------------------------------
-
-                     |   1 | If-Match        | x |   |
-                     |   3 | Uri-Host        |   | x |
-                     |   4 | ETag            | x |   |
-
-IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
-
-FIX: Describe consequence in "Unprotected Header Section"
-
-_Done_
-
--------------------------------------------------------------------------
-
->    layer only, and not the Messaging Layer (Section 2 of [RFC7252]), so
->    fields such as Type and Message ID are not protected with OSCORE.
-   
-IMPORTANT: This seems extremely hard to reason about. What are the
-implications of the proxy being able to change these?
-
-FIX: Describe consequence in "Unprotected Header Section"
-
-_Done_
-
--------------------------------------------------------------------------
-
->    o  request_piv: contains the value of the 'Partial IV' in the COSE
->       object of the request (see Section 5).
-
-
-IMPORTANT: I think what I am getting here is that the request_piv is
-used to verify that the request and response match. However, I do not
-see this explicitly stated anywhere, and it's not clear to me how the
-client is supposed to recover the request_piv and the text is pretty
-unclear here? Is the external_aad carried somewhere in the message? Am
-I supposed to reconstruct it from the message id?
-
-ANSWER:  request_piv is included in the aad and stored by client 
-
-_Done_
-
--------------------------------------------------------------------------
-
->    For responses, the message binding guarantees that a response is not
->    older than its request.  For responses without Observe, this gives
-   
-IMPORTANT: I am not sure that this is true. What happens of the
-counterparty lies? What is your threat model?
-
-ANSWER: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
-
-_Done_
-
 -------------------------------------------------------------------------
 
 >          compressed COSE object.  The values n = 6 and n = 7 are
@@ -238,6 +158,109 @@ _Done_
 
 ## Eric Rescorla
 
+At minimum, this document needs to walk through the implications
+of modifications by the proxy to every unprotected field in
+the pure CoAP context as well as the HTTP context (if you want
+to retain that binding).
+
+_Done_
+
+---------------------------------------------------
+
+
+>    are given in Appendix A.  OSCORE does not depend on underlying
+>    layers, and can be used anywhere where CoAP or HTTP can be used,
+>    including non-IP transports (e.g., [I-D.bormann-6lo-coap-802-15-ie]).
+   
+IMPORTANT: This document claims to be applicable to protocols other
+than COAP, in particular HTTP. Has this been reviewed by the HTTP
+working group? Martin Thomson's review suggests that this is out of
+step with HTTP practice.
+
+Answer: HTTP review in progress, addressing Martin's comments.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+>    IDs MUST be long uniformly random distributed byte strings such that
+>    the probability of collisions is negligible.
+
+IMPORTANT: I don't understand how this paragraph and the previous
+paragraph interact. You say that the maximum length is 7 octets in the
+previous paragraph, which I don't think qualifies as "long".
+
+FIX: Remove random IDs.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+                     |   1 | If-Match        | x |   |
+                     |   3 | Uri-Host        |   | x |
+                     |   4 | ETag            | x |   |
+
+IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
+
+FIX: Describe consequence in "Unprotected Header Section"
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    Outer option message fields (Class U or I) are used to support proxy
+>    operations.
+
+IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
+
+FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+>    layer only, and not the Messaging Layer (Section 2 of [RFC7252]), so
+>    fields such as Type and Message ID are not protected with OSCORE.
+   
+IMPORTANT: This seems extremely hard to reason about. What are the
+implications of the proxy being able to change these?
+
+FIX: Describe consequence in "Unprotected Header Section"
+
+_Done_
+
+-------------------------------------------------------------------------
+
+>    o  request_piv: contains the value of the 'Partial IV' in the COSE
+>       object of the request (see Section 5).
+
+
+IMPORTANT: I think what I am getting here is that the request_piv is
+used to verify that the request and response match. However, I do not
+see this explicitly stated anywhere, and it's not clear to me how the
+client is supposed to recover the request_piv and the text is pretty
+unclear here? Is the external_aad carried somewhere in the message? Am
+I supposed to reconstruct it from the message id?
+
+ANSWER:  request_piv is included in the aad and stored by client 
+
+_Done_
+
+-------------------------------------------------------------------------
+
+>    For responses, the message binding guarantees that a response is not
+>    older than its request.  For responses without Observe, this gives
+   
+IMPORTANT: I am not sure that this is true. What happens of the
+counterparty lies? What is your threat model?
+
+ANSWER: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+
+_Done_
+
+-------------------------------------------------------------------------
 
 >    An extension of OSCORE may also be used to protect group
 >    communication for CoAP [I-D.tiloca-core-multicast-oscoap].  The use
@@ -288,20 +311,20 @@ _Done_
 -------------------------------------------------------------------------
 
 
->    different operations.  One mechanism enabling this is specified in
->    [I-D.ietf-core-echo-request-tag].
+>       of [RFC7252], where the delta is the difference to the previously
+>       included class I option.
 
-Is this a security condition?
+Is the delta here the previously included Class I option or the previously included instance of the same option, as it appears to say in S 3.1.
 
 _Done_
 
 -------------------------------------------------------------------------
 
 
->       of [RFC7252], where the delta is the difference to the previously
->       included class I option.
+>    different operations.  One mechanism enabling this is specified in
+>    [I-D.ietf-core-echo-request-tag].
 
-Is the delta here the previously included Class I option or the previously included instance of the same option, as it appears to say in S 3.1.
+Is this a security condition?
 
 _Done_
 
@@ -338,31 +361,6 @@ _Done_
 
 -------------------------------------------------------------------------
 
-
->    Outer option message fields (Class U or I) are used to support proxy
->    operations.
-
-IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
-
-FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
-
-_Done_
-
--------------------------------------------------------------------------
-
-
->    IDs MUST be long uniformly random distributed byte strings such that
->    the probability of collisions is negligible.
-
-IMPORTANT: I don't understand how this paragraph and the previous
-paragraph interact. You say that the maximum length is 7 octets in the
-previous paragraph, which I don't think qualifies as "long".
-
-FIX: Remove random IDs.
-
-_Done_
-
--------------------------------------------------------------------------
 
 
 ## Adam Roach
