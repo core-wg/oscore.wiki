@@ -50,7 +50,7 @@ than COAP, in particular HTTP. Has this been reviewed by the HTTP
 working group? Martin Thomson's review suggests that this is out of
 step with HTTP practice.
 
-_Answer_: HTTP review in progress, addressing Martin's comments.
+_ANSWER_: HTTP review in progress, addressing Martin's comments.
 
 _Done_
 
