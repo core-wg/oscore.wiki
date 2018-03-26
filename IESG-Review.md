@@ -1,13 +1,12 @@
 [TODO](#todo)
 * [EKR](#eric-rescorla)
-* [AR](#adam-roach)
-* [KM](#kathleen-moriarty)
 
 [DONE](#done)
 * [EKR](#eric-rescorla-1)
-* [AR](#adam-roach-1)
+* [AR](#adam-roach)
 * [BC](#ben-campbell)
 * [MK](#mirja-kuhlewind)
+* [KM](#kathleen-moriarty)
 
 # TODO
 
@@ -27,132 +26,6 @@ essentially no security analysis, and yet potentially have a lot
 of landmines.
 
 -------------------------------------------------------------------------
-
->          compressed COSE object.  The values n = 6 and n = 7 are
->          reserved.
-
-How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
-
-ANSWER: Partial IV is omitted from the response.
-
-_Done_
-
--------------------------------------------------------------------------
-
-
->    response.  The server therefore needs to store the kid and Partial IV
->    of the request until all responses have been sent.
-
-It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
-
-ANSWER: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
-
-_Done_
-
--------------------------------------------------------------------------
-
-
->    The maximum Sender Sequence Number is algorithm dependent (see
->    Section 11), and no greater than 2^40 - 1.  If the Sender Sequence
->    Number exceeds the maximum, the endpoint MUST NOT process any more
-
-If you take my suggestion about removing senderID from the nonce you will be able to relax this.
-
-ANSWER: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
-
-_Done_
-
--------------------------------------------------------------------------
-
-
->        included in the message.  If the AEAD nonce from the request was
->        used, the Partial IV MUST NOT be included in the message.
-
-IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
-
-ANSWER: See Appendix on security properties.
-
-_Done_
-
--------------------------------------------------------------------------
-
-
->    Security level here means that an attacker can recover one of the m
->    keys with complexity 2^(k + n) / m.  Protection against such attacks
->    can be provided by increasing the size of the keys or the entropy of
-
-This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
-
-FIX: add reference to paper.
-
--------------------------------------------------------------------------
-
->        Partial IV (in network byte order) with zeroes to exactly nonce
->        length - 6 bytes,
-       
-IMPORTANT: I don't understand the reason for this construction. You
-already require that the key be derived via HKDF from the |master key|
-and |sender ID| therefore, it is not necessarily to separately encode
-the sender ID in the nonce. This would ordinarily not be a large
-issue, but as it requires very extreme restrictions on the sender ID
-(and essentially precludes random sender IDs) I believe it is worth
-considering changing, but it's ultimately a WG decision, hence not
-in my discuss.
-
-FIX: Random identifiers is a remnant from a previous version, there seems to be no interest in the WG for random IDs.
-
-_Done_
-
--------------------------------------------------------------------------
-
-## Adam Roach
-
-I support EKR's DISCUSS.
-
-Martin Thompson raises a number of fairly important points in his review (see
-). I
-recognize that many of these are fundamental to the design in the document. It
-is still worthwhile thinking through them and trying to suss out whether a
-redesign by the working group is warranted.
-
-I do want to put a little more meat on Martin's assertion "This doesn't appear
-to have any supporting security analysis," as this was something I was going
-to highlight myself (and this is related to EKR's DISCUSS as well). Given that
-this document seems to be putting together security primitives in a de novo
-fashion, I would expect to see something equivalent to draft-ietf-tls-tls13's
-Appendix E.
-
-FIX: New appendix on security properties
-
-_Done_
-
-Specific comments follow.
-
----------------------------------------------------------------------------
-
-§6 and its subsections:
-
-The use of a bespoke profile of COSE adds implementation complexity to
-ostenstibly resource-limited device for what appears to be very little gain. In
-the examples given, savings of 4 to 7 bytes are demonstrated, which seems to
-hardly warrant the addition of this mechanism. These do not appear to be
-degenerate cases, so I can't imagine that compression performance under
-real-world conditions would be much better.  Was there an explicit discussion
-in the working group regarding this complexity/wire-size trade-off?
-
-ANSWER: Yes
-
-_Done_
-
-## Kathleen Moriarty
-
-I strongly support an object level security solution to provide end-to-end security when traffic traverses proxies or is relayed in the case of many IoT scenarios.  There are billions of devices in the IoT space with different constraints and operating requirements.  As such, I support and appreciate your work on this draft.  I had already known that this work was decoupled from EDHOC and appreciate that it can now be used either with TLS, EDHOC, or some other transport security protocol to offer object level security and protection in transit for data.
-
-Thanks for addressing the OpsDir review a couple of weeks ago that pointed out where the work for provisioning the master secret, use of pre-shared keys in some scenarios, the use of profiles for algorithm agility, and the candidate key exchange protocols are done and other questions on security considerations and MTI.  Since EKR's review pointed some of these same things out, having the pointers more clearly stated in the draft would be beneficial to the reader and implementer.  Perhaps a longer discussion is needed in the draft. Where there are still multiple candidate drafts, you may not want to name one yet, but rather point to existing work.  Thanks again!
-
-FIX: The references to candidate key exchange protocols are removed.
-
-_Done_
 
 # Done
 
@@ -177,7 +50,7 @@ than COAP, in particular HTTP. Has this been reviewed by the HTTP
 working group? Martin Thomson's review suggests that this is out of
 step with HTTP practice.
 
-Answer: HTTP review in progress, addressing Martin's comments.
+_Answer_: HTTP review in progress, addressing Martin's comments.
 
 _Done_
 
@@ -190,7 +63,7 @@ IMPORTANT: I don't understand how this paragraph and the previous
 paragraph interact. You say that the maximum length is 7 octets in the
 previous paragraph, which I don't think qualifies as "long".
 
-FIX: Remove random IDs.
+_FIX_: Remove random IDs.
 
 _Done_
 
@@ -203,7 +76,7 @@ _Done_
 
 IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
 
-FIX: Describe consequence in "Unprotected Header Section"
+_FIX_: Describe consequence in "Unprotected Header Section"
 
 _Done_
 
@@ -215,7 +88,7 @@ _Done_
 
 IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
 
-FIX: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+_FIX_: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
 
 _Done_
 
@@ -227,7 +100,7 @@ _Done_
 IMPORTANT: This seems extremely hard to reason about. What are the
 implications of the proxy being able to change these?
 
-FIX: Describe consequence in "Unprotected Header Section"
+_FIX_: Describe consequence in "Unprotected Header Section"
 
 _Done_
 
@@ -244,7 +117,7 @@ client is supposed to recover the request_piv and the text is pretty
 unclear here? Is the external_aad carried somewhere in the message? Am
 I supposed to reconstruct it from the message id?
 
-ANSWER:  request_piv is included in the aad and stored by client 
+_ANSWER_:  request_piv is included in the aad and stored by client 
 
 _Done_
 
@@ -256,7 +129,7 @@ _Done_
 IMPORTANT: I am not sure that this is true. What happens of the
 counterparty lies? What is your threat model?
 
-ANSWER: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+_ANSWER_: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
 
 _Done_
 
@@ -310,6 +183,15 @@ _Done_
 
 -------------------------------------------------------------------------
 
+>    different operations.  One mechanism enabling this is specified in
+>    [I-D.ietf-core-echo-request-tag].
+
+Is this a security condition?
+
+_Done_
+
+-------------------------------------------------------------------------
+
 
 >       of [RFC7252], where the delta is the difference to the previously
 >       included class I option.
@@ -320,11 +202,37 @@ _Done_
 
 -------------------------------------------------------------------------
 
+>          compressed COSE object.  The values n = 6 and n = 7 are
+>          reserved.
 
->    different operations.  One mechanism enabling this is specified in
->    [I-D.ietf-core-echo-request-tag].
+How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
 
-Is this a security condition?
+_ANSWER_: Partial IV is omitted from the response.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    response.  The server therefore needs to store the kid and Partial IV
+>    of the request until all responses have been sent.
+
+It was my understanding that the kid was needed to look up the key. Why are kid substitution attacks an issue?
+
+_ANSWER_: As is stated in the preceding sentence: "OSCORE binds responses to the requests by including the kid and Partial IV of the request in the AAD of the response." The kid has multiple uses.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    The maximum Sender Sequence Number is algorithm dependent (see
+>    Section 11), and no greater than 2^40 - 1.  If the Sender Sequence
+>    Number exceeds the maximum, the endpoint MUST NOT process any more
+
+If you take my suggestion about removing senderID from the nonce you will be able to relax this.
+
+_ANSWER_: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
 
 _Done_
 
@@ -334,6 +242,39 @@ _Done_
 >    from before it booted and MAY establish a new security context with
 
 Nit: this is ungrammatical
+
+_Done_
+
+------------------------------------------------------------------------
+
+>        included in the message.  If the AEAD nonce from the request was
+>        used, the Partial IV MUST NOT be included in the message.
+
+IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
+
+_ANSWER_: See Appendix on security properties.
+
+_Done_
+
+-------------------------------------------------------------------------
+
+
+>    Security level here means that an attacker can recover one of the m
+>    keys with complexity 2^(k + n) / m.  Protection against such attacks
+>    can be provided by increasing the size of the keys or the entropy of
+
+This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
+
+_FIX_: add reference to paper.
+
+-------------------------------------------------------------------------
+
+>    style of padding means that all values need to be padded.  Similar
+>    arguments apply to other message fields such as resource names.
+
+The PKCS#7 padding scheme at minimum has potential timing channels
+
+_FIX_: Remove padding discussion. Reference traffic analysis in new appendix.
 
 _Done_
 
@@ -349,21 +290,60 @@ _Done_
 
 ---------------------------------------------------------------------------
 
+>        Partial IV (in network byte order) with zeroes to exactly nonce
+>        length - 6 bytes,
+       
+IMPORTANT: I don't understand the reason for this construction. You
+already require that the key be derived via HKDF from the |master key|
+and |sender ID| therefore, it is not necessarily to separately encode
+the sender ID in the nonce. This would ordinarily not be a large
+issue, but as it requires very extreme restrictions on the sender ID
+(and essentially precludes random sender IDs) I believe it is worth
+considering changing, but it's ultimately a WG decision, hence not
+in my discuss.
 
->    style of padding means that all values need to be padded.  Similar
->    arguments apply to other message fields such as resource names.
-
-The PKCS#7 padding scheme at minimum has potential timing channels
-
-FIX: Remove padding discussion. Reference traffic analysis in new appendix.
+_FIX_: Random identifiers is a remnant from a previous version, there seems to be no interest in the WG for random IDs.
 
 _Done_
 
 -------------------------------------------------------------------------
 
-
+## Adam Roach
 
 ## Adam Roach
+
+Edit: Thank you for addressing my DISCUSS and comments.
+
+I continue to support EKR's DISCUSS and Martin Thomson's list of issues .
+
+***
+
+Old:
+
+I support EKR's DISCUSS.
+
+Martin Thompson raises a number of fairly important points in his review (see
+). I
+recognize that many of these are fundamental to the design in the document. It
+is still worthwhile thinking through them and trying to suss out whether a
+redesign by the working group is warranted.
+
+_Done_
+
+I do want to put a little more meat on Martin's assertion "This doesn't appear
+to have any supporting security analysis," as this was something I was going
+to highlight myself (and this is related to EKR's DISCUSS as well). Given that
+this document seems to be putting together security primitives in a de novo
+fashion, I would expect to see something equivalent to draft-ietf-tls-tls13's
+Appendix E.
+
+_FIX_: New appendix on security properties
+
+_Done_
+
+Specific comments follow.
+
+-------------------------------------------------------------------------
 
 §1:
 
@@ -478,6 +458,20 @@ _Done_
 This final fragment can be turned into a sentence by removing the parentheses.
 
 _Done_
+
+---------------------------------------------------------------------------
+
+§6 and its subsections:
+
+The use of a bespoke profile of COSE adds implementation complexity to
+ostenstibly resource-limited device for what appears to be very little gain. In
+the examples given, savings of 4 to 7 bytes are demonstrated, which seems to
+hardly warrant the addition of this mechanism. These do not appear to be
+degenerate cases, so I can't imagine that compression performance under
+real-world conditions would be much better.  Was there an explicit discussion
+in the working group regarding this complexity/wire-size trade-off?
+
+_ANSWER_: Yes
 
 ---------------------------------------------------------------------------
 
@@ -632,5 +626,15 @@ This sentence in the intro sounds rather speculative to me:
 "An extension of OSCORE may also be used to protect group
    communication for CoAP [I-D.tiloca-core-multicast-oscoap]. "
 Maybe just remove it?
+
+_Done_
+
+## Kathleen Moriarty
+
+I strongly support an object level security solution to provide end-to-end security when traffic traverses proxies or is relayed in the case of many IoT scenarios.  There are billions of devices in the IoT space with different constraints and operating requirements.  As such, I support and appreciate your work on this draft.  I had already known that this work was decoupled from EDHOC and appreciate that it can now be used either with TLS, EDHOC, or some other transport security protocol to offer object level security and protection in transit for data.
+
+Thanks for addressing the OpsDir review a couple of weeks ago that pointed out where the work for provisioning the master secret, use of pre-shared keys in some scenarios, the use of profiles for algorithm agility, and the candidate key exchange protocols are done and other questions on security considerations and MTI.  Since EKR's review pointed some of these same things out, having the pointers more clearly stated in the draft would be beneficial to the reader and implementer.  Perhaps a longer discussion is needed in the draft. Where there are still multiple candidate drafts, you may not want to name one yet, but rather point to existing work.  Thanks again!
+
+_FIX_: The references to candidate key exchange protocols are removed.
 
 _Done_
