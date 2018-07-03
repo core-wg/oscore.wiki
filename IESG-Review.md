@@ -1,8 +1,7 @@
 [TODO](#todo)
-* [EKR](#eric-rescorla)
 
 [DONE](#done)
-* [EKR](#eric-rescorla-1)
+* [EKR](#eric-rescorla)
 * [AR](#adam-roach)
 * [BC](#ben-campbell)
 * [MK](#mirja-kuhlewind)
@@ -10,7 +9,16 @@
 
 # TODO
 
+\-\-
+
+-------------------------------------------------------------------------
+
+# Done
+
 ## Eric Rescorla
+
+_Note: see [thread in mailing list](https://mailarchive.ietf.org/arch/browse/core/?gbt=1&index=Xpkw4Tbc5XkP5Cusu23o0pGOH48) for answer to this review following v-11 update (archived at: https://mailarchive.ietf.org/arch/msg/core/Xpkw4Tbc5XkP5Cusu23o0pGOH48). The following answer adds link to sections and is valid for v-13_
+
 
 https://mozphab-ietf.devsvcdev.mozaws.net/D3075
 
@@ -25,18 +33,20 @@ HTTP mapping and link section which seems extremely sketchy and has
 essentially no security analysis, and yet potentially have a lot
 of landmines.
 
--------------------------------------------------------------------------
+_FIX_: [Appendix D](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D) added + answer to Martin Thomson ( [mailing list](https://mailarchive.ietf.org/arch/msg/ietf/euaPYDi9_8wckTB6nXredU88oyI) and [wiki](https://github.com/core-wg/oscoap/wiki/Other-Reviews) )
 
-# Done
-
-## Eric Rescorla
+----
 
 At minimum, this document needs to walk through the implications
 of modifications by the proxy to every unprotected field in
 the pure CoAP context as well as the HTTP context (if you want
 to retain that binding).
 
-_Done_
+_ANSWER_: [Appendix D](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D) walks through the unprotected CoAP headers and the
+role of the HTTP headers.
+
+_Done_ 
+
 
 ---------------------------------------------------
 
@@ -50,7 +60,8 @@ than COAP, in particular HTTP. Has this been reviewed by the HTTP
 working group? Martin Thomson's review suggests that this is out of
 step with HTTP practice.
 
-_ANSWER_: HTTP review in progress, addressing Martin's comments.
+_ANSWER_: No, prior to Martin’s review we did not have an HTTP expert review so
+we are grateful for his review.
 
 _Done_
 
@@ -63,7 +74,8 @@ IMPORTANT: I don't understand how this paragraph and the previous
 paragraph interact. You say that the maximum length is 7 octets in the
 previous paragraph, which I don't think qualifies as "long".
 
-_FIX_: Remove random IDs.
+_FIX_: The WG did not confirm interest in random IDs so we dropped that and
+rewrote this text accordingly.
 
 _Done_
 
@@ -76,7 +88,7 @@ _Done_
 
 IMPORTANT: Why do you think that it's not important to have integrity protection for Uri-Host and Uri-port?
 
-_FIX_: Describe consequence in "Unprotected Header Section"
+_FIX_: Describe consequence in "Unprotected Header Section" + sub-section for how to process these options specifically added [Section 4.1.3.2](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#uri-host)
 
 _Done_
 
@@ -88,7 +100,9 @@ _Done_
 
 IMPORTANT: This seems problematic because the proxy cannot verify class I fields.
 
-_FIX_: change "support" to "enable" and explain in response to this comment that class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+_ANSWER_: class I fields are not intended to verify proxy operations but to allow proxies to read end-to-end integrity protected messages.
+
+_FIX_:  Change "support" to "enable". Clarify in [Appendix D.1](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#supp-proxy-op)
 
 _Done_
 
@@ -100,7 +114,10 @@ _Done_
 IMPORTANT: This seems extremely hard to reason about. What are the
 implications of the proxy being able to change these?
 
-_FIX_: Describe consequence in "Unprotected Header Section"
+_ANSWER_: These are UDP binding parameters which a proxy is entitled to change
+so cannot be integrity protected end-to-end. 
+
+_FIX_: Discussed in the new [Appendix D.4](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D.4)
 
 _Done_
 
@@ -119,6 +136,8 @@ I supposed to reconstruct it from the message id?
 
 _ANSWER_:  request_piv is included in the aad and stored by client 
 
+_FIX_: clarify in [Section 8](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.section.8) (second paragraph) that request_piv is stored by the client
+
 _Done_
 
 -------------------------------------------------------------------------
@@ -129,7 +148,10 @@ _Done_
 IMPORTANT: I am not sure that this is true. What happens of the
 counterparty lies? What is your threat model?
 
-_ANSWER_: reference security properties section. The client can verify that the response is made by the server and bound to the request, hence generated after the request.
+_ANSWER_: The client and server are assumed to be honest. This mechanism is
+intended to address attacks from other parties. 
+
+_FIX_: Clarify in [Appendix D.1](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D.1) third paragaph
 
 _Done_
 
@@ -143,6 +165,8 @@ _Done_
 
 This is pretty surprising to just drop in here. Multicast has totally different
 security properties from non-multicast.
+
+_FIX_: Remove
 
 _Done_
 
@@ -188,6 +212,9 @@ _Done_
 
 Is this a security condition?
 
+_FIX_ : This information is redundant and removed, since that draft updates
+RFC7959, which is referenced in the previous paragraph.
+
 _Done_
 
 -------------------------------------------------------------------------
@@ -197,6 +224,8 @@ _Done_
 >       included class I option.
 
 Is the delta here the previously included Class I option or the previously included instance of the same option, as it appears to say in S 3.1.
+
+_FIX_: Instance
 
 _Done_
 
@@ -208,6 +237,8 @@ _Done_
 How can Partial IV not be present? it's the sequence number. Is the answer that it is the 0 value?
 
 _ANSWER_: Partial IV is omitted from the response.
+
+_FIX_: Clarify in [Section 5.2](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.section.5.2) (see 3rd paragraph)
 
 _Done_
 
@@ -232,7 +263,8 @@ _Done_
 
 If you take my suggestion about removing senderID from the nonce you will be able to relax this.
 
-_ANSWER_: Yes, that is an alternative, but we neither need more messages nor (as it seems) random Sender IDs
+_ANSWER_: Yes, that is an alternative, but there seems to be no
+need for more messages.
 
 _Done_
 
@@ -252,7 +284,9 @@ _Done_
 
 IMPORTANT: You are now violating the invariant of using the same nonce twice. That's fine in this case, because you have per-sender keys but it demonstrates that it is unnecessary to encode the sender_id in the nonce field.
 
-_ANSWER_: See Appendix on security properties.
+_ANSWER_: The use of sender_id in the nonce is to handle notifications and client-server role change with the same construction as is analysed in the new [Appendix D.3](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D.3)
+
+_FIX_: [Appendix D.3](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D.3)
 
 _Done_
 
@@ -265,7 +299,10 @@ _Done_
 
 This paragraph is extremely hard to follow but I am not persuaded that it is correct. Do you have a citation for the claim that you can add the key entropy and the nonce entropy like this.
 
-_FIX_: add reference to paper.
+_ANSWER_: The reference is: McGrew, D. and S. Fluhrer, "Attacks on Encryption of
+Redundant Plaintext and Implications on Internet Security", 2010. But on
+second thought, we removed this data point since that is just one attack
+and it can give the impression that the is a guaranteed security level.
 
 -------------------------------------------------------------------------
 
@@ -274,7 +311,7 @@ _FIX_: add reference to paper.
 
 The PKCS#7 padding scheme at minimum has potential timing channels
 
-_FIX_: Remove padding discussion. Reference traffic analysis in new appendix.
+_FIX_: Remove padding discussion. More general text (see last paragraph of [Section 12.8](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#privacy-considerations) ).
 
 _Done_
 
@@ -286,7 +323,9 @@ _Done_
 
 How does the client verify this
 
-_Done_
+_ANSWER_: If ciphertext decrypts, the request PIV has been used in the
+external_aad by the server. Again, binding here means protecting against
+other parties besides client and server.
 
 ---------------------------------------------------------------------------
 
@@ -302,13 +341,13 @@ issue, but as it requires very extreme restrictions on the sender ID
 considering changing, but it's ultimately a WG decision, hence not
 in my discuss.
 
-_FIX_: Random identifiers is a remnant from a previous version, there seems to be no interest in the WG for random IDs.
+_FIX_: The construction is to address the additional case of client and
+server changing roles as well as omitting nonce in simple responses, as is
+analysed in [Appendix D.3](https://core-wg.github.io/oscoap/draft-ietf-core-object-security.html#rfc.appendix.D.3).
 
 _Done_
 
 -------------------------------------------------------------------------
-
-## Adam Roach
 
 ## Adam Roach
 
